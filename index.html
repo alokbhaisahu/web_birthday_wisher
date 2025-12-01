@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+    <h1>Happy Birthday!</h1>
+    <p>To: <span id="to">You</span></p>
+    <p>From: <span id="from">Me</span></p>
+    <script>
+        let url = new URL(document.URL);
+        let to_value = url.searchParams.get("to");
+        let from_value = url.searchParams.get("from");
+        let to_field = document.querySelector("#to");
+        let from_field = document.querySelector("#from");
+
+        if (to_value)
+        {
+            to_field.innerText = to_value;
+        }
+
+        if (from_value)
+        {
+            from_field.innerText = from_value;
+        }
+    </script>
+</body>
+</html>
