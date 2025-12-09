@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="favicon.png">
+    <title>Blow the candle</title>
+    <style>
+        body {
+            height: 100vh;
+            user-select: none;
+
+            /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/user-select */
+            -webkit-user-select: none; /* Safari */
+        }
+    </style>
+</head>
+<body>
+    <h1>Blow the candle</h1>
+    <p>You have blow it completely to get the cake.</p>
+    <p>Click to anywhere to blow.</p>
+    <p>Number of blows left: <span id="blowsRemaining">9</span></p>
+
+    <img
+    src="flame.gif"
+    alt="an animated image showing birthday candle flame"
+    width="90vw">
+
+    <br>
+    
+    <script>
+        document.body
+            .addEventListener("click", function(e) {
+                let flame = document.querySelector("img");
+                let curSize = parseFloat(flame.width); // flame.style.width is incorrect
+                flame.width -= 10;
+                if (flame.width <= 0) {
+                    window.location = "cake.html"
+                } else {
+                    document.querySelector("#blowsRemaining")
+                    .innerText = flame.width / 10;
+                }
+            });
+    </script>
+</body>
+</html>

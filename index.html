@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title></title>
+    <link rel="icon" href="favicon.png">
+    <title>Happy Birthday!</title>
 </head>
 <body>
     <h1>Happy Birthday!</h1>
     <p>To: <span id="to">You</span></p>
     <p>From: <span id="from">Me</span></p>
+
+    <a href="start.html">Check surprise</a>
     <script>
         let url = new URL(document.URL);
         let to_value = url.searchParams.get("to");

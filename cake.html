@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="favicon.png">
+    <title>Cake time</title>
+
+</head>
+<body>
+    <h1>Cake time</h1>
+    <p>You have to eat all of them.</p>
+    <p>Click a slice to eat.</p>
+    <div id="cakePlate">
+    </div>
+    <script>
+        let cakeSlices = 5;
+        let slicesEaten = 0;
+        for (let i=0; i < cakeSlices; i++) {
+            let cakeSliceImg = document.createElement("img");
+            cakeSliceImg.src = "cake-slice.jpeg";
+            cakeSliceImg.alt = "an image showing a slice of a cake";
+            document.querySelector("#cakePlate")
+                .appendChild(cakeSliceImg);
+        }
+
+        document.querySelectorAll("img")
+            .forEach(function(item) {
+                item.addEventListener("click", function(e) {
+                    this.style.visibility = "hidden";
+                    slicesEaten += 1;
+                    if (slicesEaten == cakeSlices) {
+                        window.location = "end.html";
+                    }
+                });
+            });
+    </script>
+</body>
+</html>
